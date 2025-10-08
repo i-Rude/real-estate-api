@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RealEstateAPI", "RealEstateAPI\RealEstateAPI.csproj", "{70310072-4E56-4905-9E78-815425AF1C9A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BLL", "BLL\BLL.csproj", "{A6FA7978-9585-46C1-B58E-5B95D64D8F4F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL", "DAL\DAL.csproj", "{44EE74D6-6A18-46C8-A4F8-DA68EAE200C6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{70310072-4E56-4905-9E78-815425AF1C9A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{70310072-4E56-4905-9E78-815425AF1C9A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{70310072-4E56-4905-9E78-815425AF1C9A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{70310072-4E56-4905-9E78-815425AF1C9A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A6FA7978-9585-46C1-B58E-5B95D64D8F4F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A6FA7978-9585-46C1-B58E-5B95D64D8F4F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A6FA7978-9585-46C1-B58E-5B95D64D8F4F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A6FA7978-9585-46C1-B58E-5B95D64D8F4F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{44EE74D6-6A18-46C8-A4F8-DA68EAE200C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{44EE74D6-6A18-46C8-A4F8-DA68EAE200C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{44EE74D6-6A18-46C8-A4F8-DA68EAE200C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{44EE74D6-6A18-46C8-A4F8-DA68EAE200C6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {97C2B03A-C73C-475C-AB09-95CFFC32D64C}
+	EndGlobalSection
+EndGlobal
