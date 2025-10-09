@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace DAL.Repos
 {
-    internal class AgentRepo : Repo, IRepo<Agent, int, Agent>
+    internal class AgentRepo : Repo, IAgentRepo
     {
         public Agent Create(Agent obj)
         {

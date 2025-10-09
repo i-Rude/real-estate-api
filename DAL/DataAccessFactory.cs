@@ -11,17 +11,17 @@ namespace DAL
 {
     public class DataAccessFactory
     {
-        public static IRepo<Property, int, Property> PropertyData()
+        public static IPropertyRepo PropertyData()
         {
             return new PropertyRepo();
         }
 
-        public static IRepo<Agent, int, Agent> AgentData()
+        public static IAgentRepo AgentData()
         {
             return new AgentRepo();
         }
 
-        public static IRepo<Client, int, Client> ClientData()
+        public static IClientRepo ClientData()
         {
             return new ClientRepo();
         }

@@ -53,6 +53,9 @@
   <ItemGroup>
     <Compile Include="DataAccessFactory.cs" />
     <Compile Include="EmpContext.cs" />
+    <Compile Include="Interfaces\IAgentRepo.cs" />
+    <Compile Include="Interfaces\IClientRepo.cs" />
+    <Compile Include="Interfaces\IPropertyRepo.cs" />
     <Compile Include="Interfaces\IRepo.cs" />
     <Compile Include="Migrations\202510081045216_InitDB.cs" />
     <Compile Include="Migrations\202510081045216_InitDB.Designer.cs">

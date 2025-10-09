@@ -24,5 +24,35 @@ namespace RealEstateAPI.Controllers
                 return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
+
+        [HttpGet]
+        [Route("api/properties/{id}")]
+        public HttpResponseMessage Property(int id) {
+            try
+            {
+                var data = PropertyService.Get(id);
+                return Request.CreateResponse(HttpStatusCode.OK, data);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
+        [HttpGet]
+        [Route("api/properties/{id}/agent")]
+        public HttpResponseMessage PropertyAgent(int id)
+        {
+            try
+            {
+                var data = PropertyService.GetWithAgent(id);
+                return Request.CreateResponse(HttpStatusCode.OK, data);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
     }
 }

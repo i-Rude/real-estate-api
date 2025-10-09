@@ -35,6 +35,19 @@ namespace BLL.Services
             var mapped = mapper.Map<PropertyDTO>(data);
             return mapped;
         }
+
+        public static PropertyAgentDTO GetWithAgent(int id)
+        {
+            var data = DataAccessFactory.PropertyData().Read(id);
+            var cfg = new MapperConfiguration(c =>
+            {
+                c.CreateMap<Property, PropertyAgentDTO>();
+                c.CreateMap<Agent, AgentDTO>();
+            });
+            var mapper = new Mapper(cfg);
+            var mapped = mapper.Map<PropertyAgentDTO>(data);
+            return mapped;
+        }
     }
 
 

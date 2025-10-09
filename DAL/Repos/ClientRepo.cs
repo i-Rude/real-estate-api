@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace DAL.Repos
 {
-    internal class ClientRepo : Repo, IRepo<Client, int, Client>
+    internal class ClientRepo : Repo, IClientRepo
     {
         public Client Create(Client obj)
         {

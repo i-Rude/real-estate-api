@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace DAL.Repos
 {
-    internal class PropertyRepo : Repo, IRepo<Property, int, Property>
+    internal class PropertyRepo : Repo, IPropertyRepo
     {
         public Property Create(Property obj)
         {
