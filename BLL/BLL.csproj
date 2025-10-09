@@ -52,6 +52,7 @@
     <Compile Include="DTOs\PropertyAgentDTO.cs" />
     <Compile Include="DTOs\PropertyDTO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\AgentService.cs" />
     <Compile Include="Services\PropertyService.cs" />
   </ItemGroup>
   <ItemGroup>

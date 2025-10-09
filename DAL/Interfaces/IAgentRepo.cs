@@ -12,7 +12,7 @@ namespace DAL.Interfaces
         Agent Create(Agent obj);
         List<Agent> Read();
         Agent Read(int id);
-        Agent Update(Agent obj);
+        Agent Update(int id, Agent obj);
         bool Delete(int id);
     }
 }

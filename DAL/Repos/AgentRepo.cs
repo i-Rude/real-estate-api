@@ -34,7 +34,7 @@ namespace DAL.Repos
             return db.Agents.Find(id);
         }
 
-        public Agent Update(Agent obj)
+        public Agent Update(int id, Agent obj)
         {
             var ex = Read(obj.Id);
             db.Entry(ex).CurrentValues.SetValues(obj);

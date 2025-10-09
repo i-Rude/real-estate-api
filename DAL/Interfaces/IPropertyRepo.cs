@@ -14,7 +14,7 @@ namespace DAL.Interfaces
         List<Property> Read();
         Property Read(int id);
 
-        Property Update(Property obj);
+        Property Update(int id, Property obj);
 
         bool Delete(int id);
     }

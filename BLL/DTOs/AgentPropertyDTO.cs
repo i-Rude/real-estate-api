@@ -6,8 +6,13 @@ using System.Threading.Tasks;
 
 namespace BLL.DTOs
 {
-    public class AgentPropertyDTO
+    public class AgentPropertyDTO : AgentDTO
     {
-       
+       public List<PropertyDTO> Properties { get; set; }
+
+        public AgentPropertyDTO() 
+        {
+            Properties = new List<PropertyDTO>();
+        }
     }
 }

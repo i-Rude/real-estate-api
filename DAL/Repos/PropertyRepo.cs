@@ -34,7 +34,7 @@ namespace DAL.Repos
             return db.Properties.Find(id);
         }
 
-        public Property Update(Property obj)
+        public Property Update(int id, Property obj)
         {
             var ex = Read(obj.Id);
             db.Entry(ex).CurrentValues.SetValues(obj);

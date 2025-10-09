@@ -1,4 +1,5 @@
-﻿using BLL.Services;
+﻿using BLL.DTOs;
+using BLL.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -54,5 +55,74 @@ namespace RealEstateAPI.Controllers
                 return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
+
+        [HttpPost]
+        [Route("api/properties/create")]
+        public HttpResponseMessage Create(PropertyDTO obj)
+        {
+            try
+            {
+                var data = PropertyService.Create(obj);
+                if (data != null)
+                    return Request.CreateResponse(HttpStatusCode.Created, data);
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, "Creation Failed!");
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [HttpPut]
+        [Route("api/properties/update/{id}")]
+        public HttpResponseMessage Update(int id, PropertyDTO obj)
+        {
+            try
+            {
+                var data = PropertyService.Update(id, obj);
+                if (data != null)
+                    return Request.CreateResponse(HttpStatusCode.OK, data);
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, "Updation Failed!");
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [HttpPatch]
+        [Route("api/properties/updatepatch/{id}")]
+        public HttpResponseMessage UpdatePatch(int id, PropertyDTO obj)
+        {
+            try
+            {
+                var data = PropertyService.Update(id, obj);
+                if (data != null)
+                    return Request.CreateResponse(HttpStatusCode.OK, data);
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, "Updation Failed!");
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [HttpDelete]
+        [Route("api/properties/delete/{id}")]
+        public HttpResponseMessage Delete(int id)
+        {
+            try
+            {
+                var data = PropertyService.Delete(id);
+                if (data)
+                    return Request.CreateResponse(HttpStatusCode.OK, "Deleted Successfully!");
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, "Deletion Failed!");
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
     }
 }
