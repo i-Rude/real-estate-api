@@ -17,5 +17,8 @@ namespace DAL.Interfaces
         Property Update(int id, Property obj);
 
         bool Delete(int id);
+
+        // Advanced Search
+        List<Property> Search(string location, decimal? minPrice, decimal? maxPrice, int? bedrooms, int? bathrooms, int? minArea, int? maxArea, string type, string status);
     }
 }

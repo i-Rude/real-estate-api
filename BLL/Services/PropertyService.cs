@@ -84,6 +84,19 @@ namespace BLL.Services
             return DataAccessFactory.PropertyData().Delete(id);
         }
 
+        // Advanced Search
+
+        public static List<PropertyDTO> Search(string location, decimal? minPrice, decimal? maxPrice, int? bedrooms, int? bathrooms, int? minArea, int? maxArea, string type, string status)
+        {
+            var data = DataAccessFactory.PropertyData().Search(location, minPrice, maxPrice, bedrooms, bathrooms, minArea, maxArea, type, status);
+            var cfg = new MapperConfiguration(c =>
+            {
+                c.CreateMap<Property, PropertyDTO>();
+            });
+            var mapper = new Mapper(cfg);
+            var mapped = mapper.Map<List<PropertyDTO>>(data);
+            return mapped;
+        }
     }
 
 

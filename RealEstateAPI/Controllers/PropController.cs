@@ -124,5 +124,22 @@ namespace RealEstateAPI.Controllers
             }
         }
 
+
+        // Advanced Search Endpoint
+        [HttpGet]
+        [Route("api/properties/search")]
+        public HttpResponseMessage Search(string location = null, decimal? minPrice = null, decimal? maxPrice = null, int? bedrooms = null, int? bathrooms = null, int? minArea = null, int? maxArea = null, string type = null, string status = null)
+        {
+            try
+            {
+                var data = PropertyService.Search(location, minPrice, maxPrice, bedrooms, bathrooms, minArea, maxArea, type, status);
+                return Request.CreateResponse(HttpStatusCode.OK, data);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
     }
 }
