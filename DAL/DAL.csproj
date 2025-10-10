@@ -55,20 +55,27 @@
     <Compile Include="EmpContext.cs" />
     <Compile Include="Interfaces\IAgentRepo.cs" />
     <Compile Include="Interfaces\IClientRepo.cs" />
+    <Compile Include="Interfaces\IFavoriteRepo.cs" />
     <Compile Include="Interfaces\IPropertyRepo.cs" />
     <Compile Include="Interfaces\IRepo.cs" />
     <Compile Include="Migrations\202510081045216_InitDB.cs" />
     <Compile Include="Migrations\202510081045216_InitDB.Designer.cs">
       <DependentUpon>202510081045216_InitDB.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202510101400591_FavoriteDB.cs" />
+    <Compile Include="Migrations\202510101400591_FavoriteDB.Designer.cs">
+      <DependentUpon>202510101400591_FavoriteDB.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\Agent.cs" />
     <Compile Include="Models\Client.cs" />
+    <Compile Include="Models\Favorite.cs" />
     <Compile Include="Models\Inquiry.cs" />
     <Compile Include="Models\Property.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repos\AgentRepo.cs" />
     <Compile Include="Repos\ClientRepo.cs" />
+    <Compile Include="Repos\FavoriteRepo.cs" />
     <Compile Include="Repos\PropertyRepo.cs" />
     <Compile Include="Repos\Repo.cs" />
   </ItemGroup>
@@ -79,6 +86,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Migrations\202510081045216_InitDB.resx">
       <DependentUpon>202510081045216_InitDB.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510101400591_FavoriteDB.resx">
+      <DependentUpon>202510101400591_FavoriteDB.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

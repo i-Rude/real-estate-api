@@ -25,5 +25,10 @@ namespace DAL
         {
             return new ClientRepo();
         }
+
+        public static IFavoriteRepo FavoriteData()
+        {
+            return new FavoriteRepo();
+        }
     }
 }

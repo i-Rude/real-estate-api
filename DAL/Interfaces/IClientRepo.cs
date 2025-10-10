@@ -12,7 +12,7 @@ namespace DAL.Interfaces
         Client Create(Client obj);
         List<Client> Read();
         Client Read(int id);
-        Client Update(Client obj);
+        Client Update(int id, Client obj);
         bool Delete(int id);
     }
 }

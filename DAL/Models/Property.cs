@@ -57,9 +57,13 @@ namespace DAL.Models
 
 
         public virtual ICollection<Inquiry> Inquiries { get; set; } // Navigation property to Inquiries
+
+        public virtual ICollection<Favorite> Favorites { get; set; } // Navigation property to Favorites
+
         public Property()
         {
             Inquiries = new List<Inquiry>();
+            Favorites = new List<Favorite>();
         }
 
     }

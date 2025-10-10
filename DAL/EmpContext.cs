@@ -17,5 +17,7 @@ namespace DAL
         public DbSet<Property> Properties { get; set; }
 
         public DbSet<Inquiry> Inquiries { get; set; }
+
+        public DbSet<Favorite> Favorites { get; set; }
     }
 }

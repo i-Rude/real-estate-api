@@ -34,7 +34,7 @@ namespace DAL.Repos
             return db.Clients.Find(id);
         }
 
-        public Client Update(Client obj)
+        public Client Update(int id, Client obj)
         {
             var ex = Read(obj.Id);
             db.Entry(ex).CurrentValues.SetValues(obj);

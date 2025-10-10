@@ -25,9 +25,12 @@ namespace DAL.Models
         public string Password { get; set; }
 
         public virtual ICollection<Inquiry> Inquiries { get; set; } // Navigation property to Inquiries
+        public virtual ICollection<Favorite> Favorites { get; set; } // Navigation property to Favorites
+
         public Client()
         {
             Inquiries = new List<Inquiry>();
+            Favorites = new List<Favorite>();
         }
     }
 }
