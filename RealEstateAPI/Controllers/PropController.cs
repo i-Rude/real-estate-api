@@ -175,5 +175,22 @@ namespace RealEstateAPI.Controllers
             }
         }
 
+
+        // Update Property Status (e.g., Available, Sold, Rented)
+        [HttpPatch]
+        [Route("api/properties/{id}/status")]
+        public HttpResponseMessage UpdateStatus(int id, [FromBody] string status)
+        {
+            try
+            {
+                var data = PropertyService.UpdatePropertyStatus(id, status);
+                return Request.CreateResponse(HttpStatusCode.OK, data);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
     }
 }

@@ -159,6 +159,24 @@ namespace BLL.Services
         }
 
 
+        // Property Status Workflow
+        public static bool UpdatePropertyStatus(int propertyId, string newStatus)
+        {
+            var property = DataAccessFactory.PropertyData().Read(propertyId);
+            if (property == null) return false;
+
+            if (property.Status == "Sold" && newStatus == "Available")
+                return false; // Cannot make sold property available again
+
+            if (property.Status == "Rented" && newStatus == "Available")
+                return false; // Cannot make rented property available immediately
+
+            property.Status = newStatus;
+            var result = DataAccessFactory.PropertyData().Update(propertyId, property);
+            return result != null;
+        }
+
+
     }
 
 
