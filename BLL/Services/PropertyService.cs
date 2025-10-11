@@ -97,6 +97,46 @@ namespace BLL.Services
             var mapped = mapper.Map<List<PropertyDTO>>(data);
             return mapped;
         }
+
+        // Property Analytics
+        public static object GetAnalytics()
+        {
+            var properties = DataAccessFactory.PropertyData().Read();
+            var favorites = DataAccessFactory.FavoriteData().Read();
+
+            return new
+            {
+                // Basic Counts
+                TotalProperties = properties.Count,
+                AvailableProperties = properties.Count(p => p.Status == "Available"),
+                SoldProperties = properties.Count(p => p.Status == "Sold"),
+                RentedProperties = properties.Count(p => p.Status == "Rented"),
+
+                // Price Analytics
+                AveragePrice = properties.Average(p => p.Price),
+                HighestPrice = properties.Max(p => p.Price),
+                LowestPrice = properties.Min(p => p.Price),
+                MostExpensiveProperty = properties.OrderByDescending(p => p.Price).FirstOrDefault()?.Title,
+                LeastExpensiveProperty = properties.OrderBy(p => p.Price).FirstOrDefault()?.Title,
+
+                // Favorite Analytics
+                TotalFavorites = favorites.Count,
+                MostFavoritedProperty = properties.OrderByDescending(p => favorites.Count(f => f.PropertyId == p.Id)).FirstOrDefault()?.Title,
+
+                // Sales Analytics
+                MostSoldProperty = properties.Where(p => p.Status == "Sold").OrderByDescending(p => p.Price).FirstOrDefault()?.Title,
+                TotalSoldValue = properties.Where(p => p.Status == "Sold").Sum(p => p.Price),
+
+                // Grouping Analytics
+                PropertiesByType = properties.GroupBy(p => p.Type).ToDictionary(g => g.Key, g => g.Count()),
+
+                PropertiesByStatus = properties.GroupBy(p => p.Status).ToDictionary(g => g.Key, g => g.Count()),
+
+                // Additional Statistics
+                AverageBedrooms = (int)Math.Floor(properties.Average(p => p.Bedrooms)),
+                AverageBathrooms = (int)Math.Floor(properties.Average(p => p.Bathrooms)),
+            };
+        }
     }
 
 

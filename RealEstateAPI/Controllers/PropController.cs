@@ -141,5 +141,22 @@ namespace RealEstateAPI.Controllers
             }
         }
 
+
+        // Property Analytics
+        [HttpGet]
+        [Route("api/properties/analytics")]
+        public HttpResponseMessage GetAnalytics()
+        {
+            try
+            {
+                var data = PropertyService.GetAnalytics();
+                return Request.CreateResponse(HttpStatusCode.OK, data);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
     }
 }
