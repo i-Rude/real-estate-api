@@ -85,7 +85,6 @@ namespace BLL.Services
         }
 
         // Advanced Search
-
         public static List<PropertyDTO> Search(string location, decimal? minPrice, decimal? maxPrice, int? bedrooms, int? bathrooms, int? minArea, int? maxArea, string type, string status)
         {
             var data = DataAccessFactory.PropertyData().Search(location, minPrice, maxPrice, bedrooms, bathrooms, minArea, maxArea, type, status);
@@ -137,6 +136,29 @@ namespace BLL.Services
                 AverageBathrooms = (int)Math.Floor(properties.Average(p => p.Bathrooms)),
             };
         }
+
+
+        // Property Recommendations based on Client's Favorites (Property Type + Available)
+        public static List<PropertyDTO> GetRecommendedProperties(int clientId)
+        {
+            var favorites = DataAccessFactory.FavoriteData().Read().Where(f => f.ClientId == clientId).ToList();
+
+            if (!favorites.Any())
+                return new List<PropertyDTO>();
+
+            var lastFavorite = favorites.Last();
+            var properties = DataAccessFactory.PropertyData().Read();
+
+            var favoritePropertyIds = favorites.Select(f => f.PropertyId).ToList();
+
+            var recommendations = properties.Where(p => !favoritePropertyIds.Contains(p.Id) && p.Type == lastFavorite.Property.Type && p.Status == "Available").Take(3).ToList();
+
+            var cfg = new MapperConfiguration(c => c.CreateMap<Property, PropertyDTO>());
+            var mapper = new Mapper(cfg);
+            return mapper.Map<List<PropertyDTO>>(recommendations);
+        }
+
+
     }
 
 

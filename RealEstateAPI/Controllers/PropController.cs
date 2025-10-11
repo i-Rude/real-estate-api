@@ -158,5 +158,22 @@ namespace RealEstateAPI.Controllers
             }
         }
 
+
+        // Property Recommendations based on Client's Favorites (Property Type + Available)
+        [HttpGet]
+        [Route("api/properties/recommendations/{clientId}")]
+        public HttpResponseMessage GetRecommendations(int clientId)
+        {
+            try
+            {
+                var data = PropertyService.GetRecommendedProperties(clientId);
+                return Request.CreateResponse(HttpStatusCode.OK, data);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
     }
 }
